@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import UserManagement from "./UserManagement";
+import { API_BASE_URL } from "./api";
 
 function formatDisplayDate(value) {
   if (!value) {
@@ -219,7 +220,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/dashboard-summary",
+          `${API_BASE_URL}/api/dashboard-summary`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -284,7 +285,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/workflow-dashboard",
+          `${API_BASE_URL}/api/workflow-dashboard`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -329,11 +330,11 @@ function App() {
 
       try {
         const [summaryResponse, casesResponse] = await Promise.all([
-          fetch("http://localhost:5000/api/reports-summary", {
+          fetch(`${API_BASE_URL}/api/reports-summary`, {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
           }),
-          fetch("http://localhost:5000/api/reports/cases", {
+          fetch(`${API_BASE_URL}/api/reports/cases`, {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
           })
@@ -439,7 +440,7 @@ function App() {
         ];
         const responses = await Promise.all(
           endpoints.map((endpoint) =>
-            fetch(`http://localhost:5000${endpoint}`, {
+            fetch(`${API_BASE_URL}${endpoint}`, {
               headers: { Authorization: `Bearer ${token}` },
               signal: controller.signal
             })
@@ -503,7 +504,7 @@ function App() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/failure-cases/${attachmentCaseId}/attachments`,
+          `${API_BASE_URL}/api/failure-cases/${attachmentCaseId}/attachments`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -556,7 +557,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/qa-inspections/cases",
+          `${API_BASE_URL}/api/qa-inspections/cases`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -614,7 +615,7 @@ function App() {
     async function loadWorkflowAssignees() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/workflow-assignees",
+          `${API_BASE_URL}/api/workflow-assignees`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -659,7 +660,7 @@ function App() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/qa-inspections/cases/${qaSelectedCaseId}`,
+          `${API_BASE_URL}/api/qa-inspections/cases/${qaSelectedCaseId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -718,7 +719,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/rd-analyses/cases",
+          `${API_BASE_URL}/api/rd-analyses/cases`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -776,7 +777,7 @@ function App() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/rd-analyses/cases/${rdSelectedCaseId}`,
+          `${API_BASE_URL}/api/rd-analyses/cases/${rdSelectedCaseId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -834,7 +835,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/root-causes/cases",
+          `${API_BASE_URL}/api/root-causes/cases`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -892,7 +893,7 @@ function App() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/root-causes/cases/${rootSelectedCaseId}`,
+          `${API_BASE_URL}/api/root-causes/cases/${rootSelectedCaseId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -945,7 +946,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/status-tracking/cases",
+          `${API_BASE_URL}/api/status-tracking/cases`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -1003,7 +1004,7 @@ function App() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/status-tracking/cases/${statusSelectedCaseId}`,
+          `${API_BASE_URL}/api/status-tracking/cases/${statusSelectedCaseId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal
@@ -1059,7 +1060,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/login", {
+      const response = await fetch(`${API_BASE_URL}/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -1302,7 +1303,7 @@ function App() {
     setReportSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/failure-cases", {
+      const response = await fetch(`${API_BASE_URL}/api/failure-cases`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1374,7 +1375,7 @@ function App() {
 
         try {
           const uploadResponse = await fetch(
-            `http://localhost:5000/api/failure-cases/${createdFailureId}/attachments`,
+            `${API_BASE_URL}/api/failure-cases/${createdFailureId}/attachments`,
             {
               method: "POST",
               headers: { Authorization: `Bearer ${token}` },
@@ -1499,7 +1500,7 @@ function App() {
       formData.append("description", attachmentForm.description.trim());
 
       const response = await fetch(
-        `http://localhost:5000/api/failure-cases/${attachmentCaseId}/attachments`,
+        `${API_BASE_URL}/api/failure-cases/${attachmentCaseId}/attachments`,
         {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
@@ -1545,7 +1546,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/attachments/${attachment.attachment_id}/download`,
+        `${API_BASE_URL}/api/attachments/${attachment.attachment_id}/download`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -1583,7 +1584,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/attachments/${attachment.attachment_id}/download`,
+        `${API_BASE_URL}/api/attachments/${attachment.attachment_id}/download`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -1635,7 +1636,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/failure-cases/${qaSelectedCaseId}/attachments`,
+        `${API_BASE_URL}/api/failure-cases/${qaSelectedCaseId}/attachments`,
         {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
@@ -1695,7 +1696,7 @@ function App() {
     setQaSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/qa-inspections", {
+      const response = await fetch(`${API_BASE_URL}/api/qa-inspections`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1788,7 +1789,7 @@ function App() {
     setQaDecisionSubmitting(true);
     try {
       const response = await fetch(
-        `http://localhost:5000/api/qa-inspections/cases/${qaSelectedCaseId}/decision`,
+        `${API_BASE_URL}/api/qa-inspections/cases/${qaSelectedCaseId}/decision`,
         {
           method: "POST",
           headers: {
@@ -1844,7 +1845,7 @@ function App() {
     setFieldUpdateSubmitting(true);
     try {
       const response = await fetch(
-        `http://localhost:5000/api/field-cases/${fieldUpdateCaseId}`,
+        `${API_BASE_URL}/api/field-cases/${fieldUpdateCaseId}`,
         {
           method: "PATCH",
           headers: {
@@ -1910,7 +1911,7 @@ function App() {
     setRdSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/rd-analyses", {
+      const response = await fetch(`${API_BASE_URL}/api/rd-analyses`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1990,7 +1991,7 @@ function App() {
     setRootSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/root-causes", {
+      const response = await fetch(`${API_BASE_URL}/api/root-causes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -2054,7 +2055,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/status-tracking/cases/${statusSelectedCaseId}`,
+        `${API_BASE_URL}/api/status-tracking/cases/${statusSelectedCaseId}`,
         {
           method: "PATCH",
           headers: {
@@ -2418,7 +2419,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/reports/export?format=${format}`,
+        `${API_BASE_URL}/api/reports/export?format=${format}`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }

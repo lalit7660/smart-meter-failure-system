@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { API_BASE_URL } from "./api";
 
 const emptyForm = {
   user_id: "",
@@ -31,7 +32,7 @@ function UserManagement({ token, currentUser }) {
       setError("");
 
       try {
-        const response = await fetch("http://localhost:5000/api/admin/users", {
+        const response = await fetch(`${API_BASE_URL}/api/admin/users`, {
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal
         });
@@ -90,7 +91,7 @@ function UserManagement({ token, currentUser }) {
     setSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/admin/users", {
+      const response = await fetch(`${API_BASE_URL}/api/admin/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -126,7 +127,7 @@ function UserManagement({ token, currentUser }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${user.user_id}/status`,
+        `${API_BASE_URL}/api/admin/users/${user.user_id}/status`,
         {
           method: "PATCH",
           headers: {
@@ -162,7 +163,7 @@ function UserManagement({ token, currentUser }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${user.user_id}/password-reset`,
+        `${API_BASE_URL}/api/admin/users/${user.user_id}/password-reset`,
         {
           method: "POST",
           headers: {
